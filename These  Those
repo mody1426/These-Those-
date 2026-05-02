@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>These vs Those Quiz</title>
+<style>
+body { font-family: Arial; text-align: center; background: #eef7ff; }
+.container { max-width: 600px; margin: auto; }
+.question { font-size: 22px; margin: 20px 0; }
+img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; }
+button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; }
+.correct { color: green; font-size: 18px; }
+.wrong { color: red; font-size: 18px; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Choose: These or Those</h2>
+<div id="quiz"></div>
+<div id="feedback"></div>
+</div>
+
+<script>
+const questions = [
+{
+q:"___ are my books.",
+img:"https://images.unsplash.com/photo-1512820790803-83ca734da794",
+correct:"These"
+},
+{
+q:"___ are mountains.",
+img:"https://images.unsplash.com/photo-1501785888041-af3ef285b470",
+correct:"Those"
+},
+{
+q:"___ are my toys.",
+img:"https://images.unsplash.com/photo-1587654780291-39c9404d746b",
+correct:"These"
+},
+{
+q:"___ are birds.",
+img:"https://images.unsplash.com/photo-1501706362039-c6e80948bb0d",
+correct:"Those"
+},
+{
+q:"___ are my pens.",
+img:"https://images.unsplash.com/photo-1519681393784-d120267933ba",
+correct:"These"
+},
+{
+q:"___ are cars.",
+img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70",
+correct:"Those"
+}
+];
+
+let current = 0;
+
+function loadQuestion(){
+document.getElementById("feedback").innerHTML="";
+let q = questions[current];
+document.getElementById("quiz").innerHTML =
+`<img src="${q.img}">
+<div class="question">${q.q}</div>
+<button onclick="check('These')">These</button>
+<button onclick="check('Those')">Those</button>`;
+}
+
+function check(answer){
+let q = questions[current];
+if(answer === q.correct){
+document.getElementById("feedback").innerHTML =
+"<p class='correct'>Great! Correct 👏</p>";
+}else{
+document.getElementById("feedback").innerHTML =
+"<p class='wrong'>Oops! Try again ❌</p>";
+return;
+}
+current++;
+if(current < questions.length){
+setTimeout(loadQuestion, 1200);
+}else{
+document.getElementById("quiz").innerHTML = "<h3>🎉 Excellent work!</h3>";
+}
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
